@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OutreachAngle Lab</title>
+    <meta
+      name="description"
+      content="OutreachAngle Lab helps freelancers, agencies, and operators turn a prospect signal into a sharper outreach angle, first-touch message, and follow-up."
+    />
+    <meta property="og:title" content="OutreachAngle Lab" />
+    <meta
+      property="og:description"
+      content="Generate tailored outreach hooks, short DMs, email opens, and follow-up nudges from a real prospect signal."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Prospect research -> first touch -> next step</p>
+          <h1>OutreachAngle Lab</h1>
+          <p class="hero__lede">
+            Turn a weak prospect note into a sharper outbound angle for email, LinkedIn, or
+            audit-driven outreach.
+          </p>
+          <div class="hero__chips">
+            <span>Cold email</span>
+            <span>LinkedIn DM</span>
+            <span>Loom opener</span>
+            <span>Follow-up bump</span>
+          </div>
+        </div>
+        <aside class="hero__card">
+          <p class="hero__card-label">What this tool structures</p>
+          <ul>
+            <li>Signal-based opener</li>
+            <li>Pain hypothesis</li>
+            <li>Offer framing</li>
+            <li>Low-friction CTA</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--form">
+          <div class="panel__header">
+            <div>
+              <p class="panel__eyebrow">Input</p>
+              <h2>Prospect Snapshot</h2>
+            </div>
+            <button id="sampleButton" class="button button--ghost" type="button">Load sample</button>
+          </div>
+
+          <form id="angleForm" class="form-grid">
+            <label class="field">
+              <span>What do you sell?</span>
+              <input
+                id="offer"
+                name="offer"
+                type="text"
+                placeholder="Conversion-focused landing page teardown + redesign sprint"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Who are you targeting?</span>
+              <input
+                id="audience"
+                name="audience"
+                type="text"
+                placeholder="B2B SaaS founders with a self-serve trial"
+                required
+              />
+            </label>
+
+            <label class="field field--wide">
+              <span>What real signal did you spot?</span>
+              <textarea
+                id="signal"
+                name="signal"
+                rows="3"
+                placeholder="They just launched a new pricing page, announced a PLG push, and are hiring a lifecycle marketer."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>What problem is probably hiding there?</span>
+              <input
+                id="pain"
+                name="pain"
+                type="text"
+                placeholder="More trial traffic, but weak activation and unclear value messaging"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>What proof do you have?</span>
+              <input
+                id="proof"
+                name="proof"
+                type="text"
+                placeholder="Lifted trial-to-demo conversion by 18% for a workflow SaaS"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Preferred channel</span>
+              <select id="channel" name="channel">
+                <option value="email">Email</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="loom">Loom opener</option>
+                <option value="audit">Audit offer</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="direct">Direct</option>
+                <option value="advisory">Advisory</option>
+                <option value="confident">Confident</option>
+                <option value="curious">Curious</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Ask / CTA</span>
+              <input
+                id="cta"
+                name="cta"
+                type="text"
+                placeholder="Open to a 15-minute walkthrough next week?"
+                required
+              />
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Generate angles</button>
+              <button id="resetButton" class="button button--ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="panel__header">
+            <div>
+              <p class="panel__eyebrow">Output</p>
+              <h2>Outbound Draft Pack</h2>
+            </div>
+            <button id="copyButton" class="button button--ghost" type="button">Copy all</button>
+          </div>
+
+          <div id="results" class="results">
+            <article class="result-card">
+              <p class="result-card__label">Angle summary</p>
+              <p id="angleSummary" class="result-card__body muted">
+                Add a real prospect signal to generate a sharper hook.
+              </p>
+            </article>
+
+            <article class="result-card">
+              <p class="result-card__label">Subject lines</p>
+              <div id="subjectLines" class="stack muted">
+                <p>Two subject line options will appear here.</p>
+              </div>
+            </article>
+
+            <article class="result-card">
+              <p class="result-card__label">Short DM</p>
+              <p id="shortDm" class="result-card__body muted">
+                Best for LinkedIn or founder inboxes that hate long intros.
+              </p>
+            </article>
+
+            <article class="result-card result-card--full">
+              <p class="result-card__label">First-touch message</p>
+              <pre id="firstTouch" class="output muted">Your generated outreach draft will appear here.</pre>
+            </article>
+
+            <article class="result-card">
+              <p class="result-card__label">Follow-up bump</p>
+              <p id="followUp" class="result-card__body muted">
+                A low-friction follow-up will appear here.
+              </p>
+            </article>
+
+            <article class="result-card">
+              <p class="result-card__label">Offer asset</p>
+              <p id="offerAsset" class="result-card__body muted">
+                The tool will suggest what to send with the message.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <section class="notes">
+        <article class="note-card">
+          <p class="note-card__label">Good outbound inputs</p>
+          <p>
+            Use signals like a new product launch, pricing page update, recent funding, job posts,
+            migration announcements, or a visible funnel gap.
+          </p>
+        </article>
+        <article class="note-card">
+          <p class="note-card__label">Settlement wallet</p>
+          <div class="wallet-box">
+            <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+            <button id="walletButton" class="button button--ghost button--small" type="button">
+              Copy wallet
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <p>OutreachAngle Lab is a lightweight outreach-structuring surface for global operators.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
